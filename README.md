@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Craigslist data with Python or curl. You can search classified listings by keyword and read a listing's details, search suggestions, and the list of city sites. You need one EveryInfra API key. You do not need a Craigslist account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $0.56 to $1.39 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Craigslist API has 5 capabilities, all listed on the platform page: <https://everyinfra.com/en/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+This repo reads public Craigslist data with Python or curl. You can search classified listings by keyword and read a listing's details, search suggestions, and the list of city sites. You need one EveryInfra API key. You do not need a Craigslist account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $0.56 to $1.39 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Craigslist API has 5 capabilities, all listed on the platform page: <https://everyinfra.com/en/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -22,7 +22,7 @@ python main.py areas --out areas.csv
 - The `--country` option of `search` is really a city site (newyork, sfbay, toronto and so on), not a country code; `areas` lists them.
 - For `listing`, pass a listing link; use the `url` from a `search` row.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -60,7 +60,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_mcp>
 
 ### Price
 
@@ -73,8 +73,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 
 - Billing is per call, about $0.00056 to $0.0014 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
 - `search` is billed by the rows you ask for: every 20 rows count as one call, and blocks that come back with no rows are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
-- Prices for the 1 other Craigslist capability are on the platform page: <https://everyinfra.com/en/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_pricing>
+- Prices for the 1 other Craigslist capability are on the platform page: <https://everyinfra.com/en/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -98,7 +98,7 @@ These are the fields that the 4 capabilities returned in our test. Each meaning 
 | `images` | Array of image links in the platform's display order; absent when there are no images. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/craigslist-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+All parameters and fields: <https://everyinfra.com/en/craigslist-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_fields_search>
 
 #### `posting_detail` (post details)
 
@@ -133,7 +133,7 @@ All parameters and fields: <https://everyinfra.com/en/craigslist-api/search?utm_
 | `collected_at` | When this record was collected (ISO 8601, UTC). |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/craigslist-api/posting_detail?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+All parameters and fields: <https://everyinfra.com/en/craigslist-api/posting_detail?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_fields_posting_detail>
 
 #### `search_suggest` (search suggestions)
 
@@ -144,7 +144,7 @@ All parameters and fields: <https://everyinfra.com/en/craigslist-api/posting_det
 | `collected_at` | When this record was collected (ISO 8601, UTC). |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/craigslist-api/search_suggest?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+All parameters and fields: <https://everyinfra.com/en/craigslist-api/search_suggest?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_fields_search_suggest>
 
 #### `areas` (city sites)
 
@@ -164,7 +164,7 @@ All parameters and fields: <https://everyinfra.com/en/craigslist-api/search_sugg
 | `collected_at` | When this record was collected (ISO 8601, UTC). |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/craigslist-api/areas?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+All parameters and fields: <https://everyinfra.com/en/craigslist-api/areas?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_fields_areas>
 
 ### FAQ
 
@@ -174,11 +174,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_faq>
 
 **Can I connect the Craigslist API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_faq>.
 
 **What legal points apply when I use Craigslist data?**
 
@@ -194,7 +194,7 @@ The EveryInfra Craigslist API has 5 capabilities:
 - category tree
 - search suggestions
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=en_faq>
 
 ### Tested
 
@@ -209,7 +209,7 @@ Before release, we ran the 4 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Craigslist 公开数据：按关键词搜分类信息，读单条信息详情、搜索联想词和城市分站表。只需一把 EveryInfra API Key，不用 Craigslist 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $0.56 到 $1.39，失败和空结果不收费。Craigslist 共 5 个能力：<https://everyinfra.com/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+本仓库用 Python 或 curl 读 Craigslist 公开数据：按关键词搜分类信息，读单条信息详情、搜索联想词和城市分站表。只需一把 EveryInfra API Key，不用 Craigslist 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $0.56 到 $1.39，失败和空结果不收费。Craigslist 共 5 个能力：<https://everyinfra.com/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -227,7 +227,7 @@ python main.py areas --out areas.csv
 - `search` 的 `--country` 其实是城市分站（如 newyork、sfbay、toronto），不是国家码；可选值见 `areas`。
 - `listing` 传信息链接，用 `search` 结果里的 `url`。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -265,7 +265,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -278,8 +278,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 - 按调用次数计费，每次约 $0.00056 到 $0.0014；失败、空结果、参数错误和鉴权失败都不收费。
 - `search` 按要的条数计费，每 20 条算一次调用，没返回数据的部分不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
-- Craigslist 其他 1 个能力的单价见平台页 <https://everyinfra.com/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_pricing>
+- Craigslist 其他 1 个能力的单价见平台页 <https://everyinfra.com/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -303,7 +303,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `images` | 图片链接列表。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/craigslist-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+完整参数和字段：<https://everyinfra.com/craigslist-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_fields_search>
 
 #### `posting_detail`（条目详情）
 
@@ -338,7 +338,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `collected_at` | 这条数据的抓取时刻（ISO 8601，UTC）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/craigslist-api/posting_detail?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+完整参数和字段：<https://everyinfra.com/craigslist-api/posting_detail?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_fields_posting_detail>
 
 #### `search_suggest`（搜索联想词）
 
@@ -349,7 +349,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `collected_at` | 这条数据的抓取时刻（ISO 8601，UTC）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/craigslist-api/search_suggest?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+完整参数和字段：<https://everyinfra.com/craigslist-api/search_suggest?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_fields_search_suggest>
 
 #### `areas`（城市分站表）
 
@@ -369,7 +369,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `collected_at` | 这条数据的抓取时刻（ISO 8601，UTC）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/craigslist-api/areas?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+完整参数和字段：<https://everyinfra.com/craigslist-api/areas?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_fields_areas>
 
 ### 常见问题
 
@@ -379,11 +379,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_faq>
 
 **能把 Craigslist 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_faq>。
 
 **用 Craigslist 数据要注意哪些合规问题？**
 
@@ -391,7 +391,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 Craigslist 的哪些数据？**
 
-Craigslist 有 5 个能力：关键词搜索、条目详情、城市分站表、分类表、搜索联想词。每个能力的参数和返回字段见平台页 <https://everyinfra.com/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api>
+Craigslist 有 5 个能力：关键词搜索、条目详情、城市分站表、分类表、搜索联想词。每个能力的参数和返回字段见平台页 <https://everyinfra.com/craigslist-api?utm_source=github&utm_medium=example_repo&utm_campaign=craigslist-api&utm_content=zh_faq>
 
 ### 实测记录
 
